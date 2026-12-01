@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A payment gateway merchant onboarding demo with parallel checks and risk triage.">
+  <title>Intake · Merchant Onboarding</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <div class="brand"><span class="mark" aria-hidden="true">▥</span> Intake <span class="divider"></span><span class="product">Payments operations</span></div>
+    <span class="environment">Sandbox</span>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <div><h1>Merchant onboarding</h1><p>Run parallel checks and see where each merchant is routed.</p></div>
+      <div class="benchmark"><b>7–10 days</b><span aria-hidden="true">→</span><strong>Minutes</strong><small>Demo objective</small></div>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="merchant">
+        <header class="panel-head"><div><h2 id="merchant">Merchant portal</h2><p>Choose a preset or enter your own test details.</p></div></header>
+        <div class="panel-body">
+          <div class="presets" aria-label="Demo personas">
+            <button type="button" class="preset green" data-preset="green" aria-pressed="false"><span>Green Lane</span><small>Fieldnote</small></button>
+            <button type="button" class="preset amber" data-preset="amber" aria-pressed="false"><span>Amber Lane</span><small>Morrow Studio</small></button>
+            <button type="button" class="preset red" data-preset="red" aria-pressed="false"><span>Red Lane</span><small>Northline Supply</small></button>
+          </div>
+          <form id="application">
+            <div class="fields">
+              <label>Legal business name<input name="business" placeholder="e.g. Fieldnote Paper Goods LLC" maxlength="160" required></label>
+              <label>Trade / DBA name<input name="trade" placeholder="e.g. Fieldnote" maxlength="160" required></label>
+              <label>Declared MCC / category<select name="category" required><option value="">Select a category</option></select></label>
+              <label>Website URL<input name="website" type="url" placeholder="https://merchant.example" maxlength="700" required></label>
+            </div>
+            <div class="document">
+              <h3>Registration document</h3>
+              <p>Upload a PDF or UTF-8 text file (up to 2 MB), or paste registration text below. An upload takes precedence.</p>
+              <label class="file-label">Upload registration file<input type="file" name="file" accept=".pdf,.txt"></label>
+              <details id="registration">
+                <summary>View or edit registration text</summary>
+                <label class="sr-only" for="documentText">Registration text</label>
+                <textarea id="documentText" name="document" maxlength="16000" rows="5" placeholder="Legal name: …&#10;Trade name: …&#10;Registration: …"></textarea>
+              </details>
+            </div>
+            <p id="error" class="error" role="alert" hidden></p>
+            <button type="submit" id="run">Run onboarding checks</button>
+          </form>
+        </div>
+      </section>
+      <section class="panel console" aria-labelledby="ops">
+        <header class="panel-head"><div><h2 id="ops">Gateway ops &amp; risk</h2><p>Check progress, evidence and routing decision.</p></div><span id="run-status" role="status" class="badge">Ready</span></header>
+        <div class="panel-body">
+          <div id="checks" class="checks"></div>
+          <section id="decision" class="decision" aria-live="polite"></section>
+        </div>
+      </section>
+    </div>
+    <footer>Demo workspace · Use fictional merchant details · Registry and bank responses are simulated.</footer>
+  </main>
+</body>
+</html>
