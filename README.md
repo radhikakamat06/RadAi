@@ -1,5 +1,7 @@
 # Intake · Payment gateway onboarding demo
 
+> **AI-Accelerated Merchant Onboarding POC for Payment Gateways** — Compress 7–10 day merchant KYC/KYB, website compliance audits, and risk underwriting into minutes using parallel verification checks and risk-based triage (**Green**, **Amber**, and **Red** lanes) built for payment processors like Razorpay & PayU.
+
 Intake demonstrates how parallel checks and risk-based triage can compress a hypothetical 7–10 day merchant onboarding process into minutes. The console also reports the measured runtime for the current demo run.
 
 ## Run locally
